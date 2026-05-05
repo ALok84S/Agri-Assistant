@@ -1,6 +1,11 @@
 import os
 from typing import List, Optional, Generator
 
+from dotenv import load_dotenv
+
+# Load environment variables early because this module reads them at import time.
+load_dotenv()
+
 try:
     import google.generativeai as genai
 except ImportError:  # pragma: no cover

@@ -1,10 +1,16 @@
 # from datetime import datetime
 import datetime
+import os
 from functools import wraps
 import time
 import json
 
 from dotenv import load_dotenv
+
+# Load environment variables as early as possible.
+# This file imports other modules that read env vars at import time.
+load_dotenv()
+
 from flask import Flask, jsonify, redirect, render_template, request, session, url_for, Response, stream_with_context
 
 from models import (
@@ -25,11 +31,8 @@ from models import (
 from services import handle_intents, translate_text
 from services.chat_logic import handle_intents_stream
 
-
-load_dotenv()
-
 app = Flask(__name__)
-app.secret_key = "dev_secret_key_change_me"
+app.secret_key = os.getenv("FLASK_SECRET_KEY", "dev_secret_key_change_me")
 
 LANGUAGE_CHOICES = [
     ("en", "English"),
